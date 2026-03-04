@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Time App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="tabs">
+            <button class="tab-btn active" data-target="timer-view"><i class="fa-solid fa-hourglass-half"></i> Timer</button>
+            <button class="tab-btn" data-target="stopwatch-view"><i class="fa-solid fa-stopwatch"></i> Stopwatch</button>
+            <button class="tab-btn" data-target="alarm-view"><i class="fa-solid fa-bell"></i> Alarm</button>
+        </nav>
+
+        <main class="view-container">
+            <!-- Timer View -->
+            <div id="timer-view" class="view active">
+                <div class="display time-display" id="timer-display">00:00:00</div>
+                <div class="input-group" id="timer-inputs">
+                    <div class="time-input">
+                        <input type="number" id="timer-h" min="0" max="99" placeholder="00">
+                        <label>h</label>
+                    </div>
+                    <div class="time-input">
+                        <input type="number" id="timer-m" min="0" max="59" placeholder="00">
+                        <label>m</label>
+                    </div>
+                    <div class="time-input">
+                        <input type="number" id="timer-s" min="0" max="59" placeholder="00">
+                        <label>s</label>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button id="timer-start" class="btn primary"><i class="fa-solid fa-play"></i> Start</button>
+                    <button id="timer-pause" class="btn hidden"><i class="fa-solid fa-pause"></i> Pause</button>
+                    <button id="timer-reset" class="btn secondary"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                </div>
+            </div>
+
+            <!-- Stopwatch View -->
+            <div id="stopwatch-view" class="view">
+                <div class="display time-display" id="stopwatch-display">00:00:00<span class="ms" id="stopwatch-ms">.00</span></div>
+                <div class="controls">
+                    <button id="stopwatch-start" class="btn primary"><i class="fa-solid fa-play"></i> Start</button>
+                    <button id="stopwatch-stop" class="btn hidden danger"><i class="fa-solid fa-stop"></i> Stop</button>
+                    <button id="stopwatch-lap" class="btn secondary" disabled><i class="fa-solid fa-flag"></i> Lap</button>
+                    <button id="stopwatch-reset" class="btn secondary"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                </div>
+                <div class="laps-container">
+                    <ul id="laps-list"></ul>
+                </div>
+            </div>
+
+            <!-- Alarm View -->
+            <div id="alarm-view" class="view">
+                <div class="display time-display" id="current-time-display">00:00:00 AM</div>
+                <div class="alarm-input-container">
+                    <input type="time" id="alarm-time-input">
+                    <button id="add-alarm-btn" class="btn primary"><i class="fa-solid fa-plus"></i> Add Alarm</button>
+                </div>
+                <div class="alarms-list-container">
+                    <h3>Active Alarms</h3>
+                    <ul id="alarms-list"></ul>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Modal for Alerts -->
+        <div id="alert-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-icon"><i class="fa-solid fa-bell-ringing fa-shake"></i></div>
+                <h2 id="alert-title">Time's Up!</h2>
+                <p id="alert-message">Your timer has finished.</p>
+                <button id="alert-dismiss" class="btn primary">Dismiss</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
